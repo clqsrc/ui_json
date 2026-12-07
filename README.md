@@ -40,6 +40,37 @@ func View_SetOnMouseDown(view VViewHandle, func_ func(json_param string)string)
 ```
 这个接口有点特殊，本来是应该给出鼠标的事件点击位置等参数的，但因为各个系统下其实有点难于统一，实际上参数是不相同的 json ，然后根据平台适配。这个办法不是很好，不过目前来说实现即是如此，好处是实现实在是简单 :) 也不用太费神去统一各个平台的差异，坏处是跑起来确实时常发生不兼容的情况 :) 需要多次修改 ..
 
+可以有如下的方便性函数
+
+```
+
+/**
+ * SetButtonColor
+ * @param view 控件句柄
+ * @param normal 常态颜色
+ * @param pressed 按下颜色
+ */
+function SetButtonColor(view: VViewHandle, normalColor: string, pressedColor: string): void 
+{
+    // 先恢复常态色
+    view.style.backgroundColor = normalColor;
+
+    View_SetOnMouseDown(view, (json_param) => {
+        view.style.backgroundColor = pressedColor;
+		console.log("SetButtonColor() mouse down json:", json_param);
+        return "";
+    });
+
+    View_SetOnMouseUp(view, (json_param) => {
+        view.style.backgroundColor = normalColor;
+		console.log("SetButtonColor() mouse up json:", json_param);
+        return "";
+    });
+}
+```
+
+下面是对齐相关的，不过实际上不需要这么多，因为多次迭代后发现更简单的方式其实更好用一点，兼容生也更强。留做参考吧。
+
 ```
 //vcl 兼容的顶对齐 //现在不应当再用这个函数
 function UI_AlignTop(view:any) 
