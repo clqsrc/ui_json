@@ -36,6 +36,11 @@ View_SetRect(view, rect)
 ```
 
 ```
+func View_SetOnMouseDown(view VViewHandle, func_ func(json_param string)string)
+```
+这个接口有点特殊，本来是应该给出鼠标的事件点击位置等参数的，但因为各个系统下其实有点难于统一，实际上参数是不相同的 json ，然后根据平台适配。这个办法不是很好，不过目前来说实现即是如此，好处是实现实在是简单 :) 也不用太费神去统一各个平台的差异，坏处是跑起来确实时常发生不兼容的情况 :) 需要多次修改 ..
+
+```
 //vcl 兼容的顶对齐 //现在不应当再用这个函数
 function UI_AlignTop(view:any) 
 ```
